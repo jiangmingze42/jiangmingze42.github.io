@@ -1,0 +1,17 @@
+{%- assign authors = include.authors | split: ', ' -%}
+{%- for author in authors -%}
+  {%- unless forloop.first -%}{{- ', ' -}}{%- endunless -%}
+  {%- assign author_label = author | strip -%}
+  {%- assign author_prefix = author_label | slice: 0, 4 -%}
+  {%- if author_prefix == 'and ' -%}
+    {{- 'and ' -}}
+    {%- assign author_label = author_label | remove_first: 'and ' -%}
+  {%- endif -%}
+  {%- assign author_name = author_label | remove: '†' | remove: '*' | strip -%}
+  {%- assign author_url = site.data.publication_authors[author_name] -%}
+  {%- if author_url -%}<a href="{{ author_url | escape }}"{% if author_name == 'Mingze Jiang' %} class="publication-card__author--self"{% endif %}>{%- endif -%}
+  {%- if author_name == 'Mingze Jiang' -%}<strong>{%- endif -%}
+  {{- author_label | escape -}}
+  {%- if author_name == 'Mingze Jiang' -%}</strong>{%- endif -%}
+  {%- if author_url -%}</a>{%- endif -%}
+{%- endfor -%}

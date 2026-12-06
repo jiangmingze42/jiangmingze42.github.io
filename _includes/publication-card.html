@@ -6,7 +6,7 @@
   </div>
   <div class="publication-card__body">
     <h3 class="publication-card__title" itemprop="headline">{{ post.title }}</h3>
-    {% if post.authors_short %}<p class="publication-card__authors">{{ post.authors_short | replace: "Mingze Jiang", "<strong>Mingze Jiang</strong>" }}</p>{% endif %}
+    {% if post.authors_short %}<p class="publication-card__authors">{% include publication-authors.html authors=post.authors_short %}</p>{% endif %}
     {% if post.venue or post.status %}<p class="publication-card__venue">
       {% if post.status %}{{ post.status }}{% else %}Published in{% endif %}
       {% if post.venue %} <i>{{ post.venue | strip }}</i>{% endif %}{% if post.date %}, {{ post.date | date: "%Y" }}{% endif %}
