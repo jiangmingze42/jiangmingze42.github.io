@@ -20,16 +20,11 @@ My research lies at the intersection of artificial intelligence, computer vision
 
 {% include research-timeline.html %}
 
-## Publications
+## Selected Publications {#publications}
 
-{% for category in site.publication_category %}
 {% assign publications_sorted = site.publications | sort: "display_order" %}
-{% for post in publications_sorted %}
-{% if post.category != category[0] %}
-{% continue %}
-{% endif %}
+{% for post in publications_sorted limit:5 %}
 {% include publication-card.html %}
-{% endfor %}
 {% endfor %}
 
 ## Miscellaneous
